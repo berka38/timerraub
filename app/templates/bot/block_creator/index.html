@@ -1,0 +1,280 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container-fluid mt-4">
+    <div class="row">
+        <!-- Header -->
+        <div class="col-12 mb-4">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h2><i class="fas fa-puzzle-piece me-2"></i>{{ _('Block Command Creator') }}</h2>
+                    <p class="text-muted">{{ _('Create commands visually using drag-and-drop blocks') }}</p>
+                </div>
+                <div>
+                    <a href="{{ url_for('bot.block_creator_create') }}" class="btn btn-primary">
+                        <i class="fas fa-plus me-2"></i>{{ _('Create New Command') }}
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Statistics Cards -->
+        <div class="col-md-3 mb-4">
+            <div class="card bg-primary text-white">
+                <div class="card-body text-center">
+                    <h4>{{ workflows|length }}</h4>
+                    <p class="mb-0">{{ _('My Commands') }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-4">
+            <div class="card bg-success text-white">
+                <div class="card-body text-center">
+                    <h4>{{ workflows|selectattr('is_active')|list|length }}</h4>
+                    <p class="mb-0">{{ _('Active Commands') }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-4">
+            <div class="card bg-info text-white">
+                <div class="card-body text-center">
+                    <h4>{{ templates|length }}</h4>
+                    <p class="mb-0">{{ _('Available Templates') }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-4">
+            <div class="card bg-warning text-white">
+                <div class="card-body text-center">
+                    <h4>{{ accounts|length }}</h4>
+                    <p class="mb-0">{{ _('Active Bots') }}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Templates Section -->
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5><i class="fas fa-layer-group me-2"></i>{{ _('Quick Start Templates') }}</h5>
+                </div>
+                <div class="card-body">
+                    {% if templates %}
+                        <div class="row">
+                            {% for template in templates %}
+                            <div class="col-md-6 mb-3">
+                                <div class="card border">
+                                    <div class="card-body">
+                                        <h6 class="card-title">{{ template.name }}</h6>
+                                        <p class="card-text small text-muted">{{ template.description }}</p>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span class="badge bg-{{ 'success' if template.category == 'beginner' else ('warning' if template.category == 'intermediate' else 'danger') }}">
+                                                {{ template.category|title }}
+                                            </span>
+                                            <a href="{{ url_for('bot.block_creator_load_template', template_id=template.id) }}" 
+                                               class="btn btn-sm btn-outline-primary">
+                                                {{ _('Use Template') }}
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <div class="text-center py-4">
+                            <i class="fas fa-layer-group fa-3x text-muted mb-3"></i>
+                            <p class="text-muted">{{ _('No templates available yet.') }}</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Available Blocks -->
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5><i class="fas fa-cubes me-2"></i>{{ _('Available Blocks') }}</h5>
+                </div>
+                <div class="card-body">
+                    {% if categories %}
+                        <div class="accordion" id="blocksAccordion">
+                            {% for category in categories %}
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="heading{{ category.id }}">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" 
+                                            data-bs-target="#collapse{{ category.id }}" aria-expanded="false" 
+                                            aria-controls="collapse{{ category.id }}">
+                                        <i class="{{ category.icon }} me-2" style="color: {{ category.color }};"></i>
+                                        {{ category.name }}
+                                        <span class="badge bg-secondary ms-2">{{ category.blocks.all()|length }}</span>
+                                    </button>
+                                </h2>
+                                <div id="collapse{{ category.id }}" class="accordion-collapse collapse" 
+                                     aria-labelledby="heading{{ category.id }}" data-bs-parent="#blocksAccordion">
+                                    <div class="accordion-body">
+                                        <div class="row">
+                                            {% for block in category.blocks.all() %}
+                                            <div class="col-md-6 mb-2">
+                                                <div class="card border-0 bg-light">
+                                                    <div class="card-body p-2">
+                                                        <small class="text-muted">{{ block.name }}</small>
+                                                        <br>
+                                                        <small class="text-muted">{{ block.description[:50] }}{% if block.description|length > 50 %}...{% endif %}</small>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <div class="text-center py-4">
+                            <i class="fas fa-cubes fa-3x text-muted mb-3"></i>
+                            <p class="text-muted">{{ _('No blocks available yet.') }}</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- My Commands -->
+        <div class="col-12 mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5><i class="fas fa-list me-2"></i>{{ _('My Block Commands') }}</h5>
+                </div>
+                <div class="card-body">
+                    {% if workflows %}
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>{{ _('Name') }}</th>
+                                        <th>{{ _('Trigger') }}</th>
+                                        <th>{{ _('Account') }}</th>
+                                        <th>{{ _('Status') }}</th>
+                                        <th>{{ _('Last Updated') }}</th>
+                                        <th>{{ _('Actions') }}</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for workflow in workflows %}
+                                    <tr>
+                                        <td>
+                                            <strong>{{ workflow.name }}</strong>
+                                            {% if workflow.description %}
+                                            <br><small class="text-muted">{{ workflow.description }}</small>
+                                            {% endif %}
+                                        </td>
+                                        <td><code>{{ workflow.trigger }}</code></td>
+                                        <td>{{ workflow.account.phone_number }}</td>
+                                        <td>
+                                            <span class="badge bg-{{ 'success' if workflow.is_active else 'secondary' }}">
+                                                {{ _('Active') if workflow.is_active else _('Inactive') }}
+                                            </span>
+                                        </td>
+                                        <td>{{ workflow.updated_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                                        <td>
+                                            <div class="btn-group btn-group-sm" role="group">
+                                                <a href="{{ url_for('bot.block_creator_edit', workflow_id=workflow.id) }}" 
+                                                   class="btn btn-outline-primary" title="{{ _('Edit') }}">
+                                                    <i class="fas fa-edit"></i>
+                                                </a>
+                                                <form action="{{ url_for('bot.block_creator_toggle', workflow_id=workflow.id) }}" 
+                                                      method="post" class="d-inline">
+                                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                                                    <button type="submit" class="btn btn-outline-{{ 'warning' if workflow.is_active else 'success' }}" 
+                                                            title="{{ _('Toggle Status') }}">
+                                                        <i class="fas fa-{{ 'pause' if workflow.is_active else 'play' }}"></i>
+                                                    </button>
+                                                </form>
+                                                <form action="{{ url_for('bot.block_creator_delete', workflow_id=workflow.id) }}" 
+                                                      method="post" class="d-inline"
+                                                      onsubmit="return confirm('{{ _('Are you sure you want to delete this command?') }}')">
+                                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                                                    <button type="submit" class="btn btn-outline-danger" title="{{ _('Delete') }}">
+                                                        <i class="fas fa-trash"></i>
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <div class="text-center py-5">
+                            <i class="fas fa-puzzle-piece fa-4x text-muted mb-4"></i>
+                            <h5 class="text-muted">{{ _('No block commands yet') }}</h5>
+                            <p class="text-muted">{{ _('Create your first visual command using the block system!') }}</p>
+                            <a href="{{ url_for('bot.block_creator_create') }}" class="btn btn-primary">
+                                <i class="fas fa-plus me-2"></i>{{ _('Create Your First Command') }}
+                            </a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Help Modal -->
+<div class="modal fade" id="helpModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="fas fa-question-circle me-2"></i>{{ _('Block Creator Help') }}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <h6>{{ _('How to Use the Block Creator:') }}</h6>
+                <ol>
+                    <li>{{ _('Click "Create New Command" to start') }}</li>
+                    <li>{{ _('Drag blocks from the left panel to the workspace') }}</li>
+                    <li>{{ _('Connect blocks by dragging from output to input ports') }}</li>
+                    <li>{{ _('Configure block parameters by clicking on them') }}</li>
+                    <li>{{ _('Set a trigger word for your command') }}</li>
+                    <li>{{ _('Save and test your command!') }}</li>
+                </ol>
+                
+                <h6>{{ _('Block Categories:') }}</h6>
+                <ul>
+                    <li><strong>{{ _('Actions') }}:</strong> {{ _('Send messages, delays, API calls') }}</li>
+                    <li><strong>{{ _('Logic') }}:</strong> {{ _('If conditions, loops, comparisons') }}</li>
+                    <li><strong>{{ _('Variables') }}:</strong> {{ _('Store and manipulate data') }}</li>
+                    <li><strong>{{ _('Math') }}:</strong> {{ _('Mathematical operations and random numbers') }}</li>
+                </ul>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{{ _('Close') }}</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+{{ super() }}
+<script>
+// Add help button functionality
+document.addEventListener('DOMContentLoaded', function() {
+    // Add help button to header
+    const header = document.querySelector('.d-flex.justify-content-between');
+    if (header) {
+        const helpBtn = document.createElement('button');
+        helpBtn.className = 'btn btn-outline-info ms-2';
+        helpBtn.innerHTML = '<i class="fas fa-question-circle"></i>';
+        helpBtn.setAttribute('data-bs-toggle', 'modal');
+        helpBtn.setAttribute('data-bs-target', '#helpModal');
+        helpBtn.title = '{{ _("Help") }}';
+        header.appendChild(helpBtn);
+    }
+});
+</script>
+{% endblock %}

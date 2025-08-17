@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% from "bootstrap4/form.html" import render_form %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h2>{{ _('Enter 2FA Password') }}</h2>
+                    <p>{{ _('Please enter your two-factor authentication password for') }} <strong>{{ phone }}</strong>.</p>
+                </div>
+                <div class="card-body">
+                    {{ render_form(form, action=url_for('bot.login_2fa', account_id=account_id)) }}
+                    
+                    <div class="mt-3">
+                        <a href="{{ url_for('bot.dashboard') }}" class="btn btn-secondary btn-sm">{{ _('Cancel and Return to Dashboard') }}</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="mb-0">
+                        <i class="fas fa-bell me-2"></i>{{ _('Send Notifications') }}
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <form method="POST">
+                        {{ form.hidden_tag() }}
+                        
+                        <div class="mb-3">
+                            {{ form.title.label(class="form-label") }}
+                            {{ form.title(class="form-control", placeholder=_("Enter notification title")) }}
+                            {% if form.title.errors %}
+                                <div class="text-danger">
+                                    {% for error in form.title.errors %}
+                                        <small>{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="mb-3">
+                            {{ form.message.label(class="form-label") }}
+                            {{ form.message(class="form-control", rows="4", placeholder=_("Enter notification message")) }}
+                            {% if form.message.errors %}
+                                <div class="text-danger">
+                                    {% for error in form.message.errors %}
+                                        <small>{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="mb-3">
+                            {{ form.target_type.label(class="form-label") }}
+                            {{ form.target_type(class="form-select") }}
+                            {% if form.target_type.errors %}
+                                <div class="text-danger">
+                                    {% for error in form.target_type.errors %}
+                                        <small>{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="mb-3" id="specific-users-section" style="display: none;">
+                            {{ form.target_users.label(class="form-label") }}
+                            {{ form.target_users(class="form-select", multiple="multiple", size="6") }}
+                            <small class="form-text text-muted">{{ _('Hold Ctrl/Cmd to select multiple users') }}</small>
+                            {% if form.target_users.errors %}
+                                <div class="text-danger">
+                                    {% for error in form.target_users.errors %}
+                                        <small>{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="mb-3" id="role-section" style="display: none;">
+                            {{ form.target_role.label(class="form-label") }}
+                            {{ form.target_role(class="form-select") }}
+                            {% if form.target_role.errors %}
+                                <div class="text-danger">
+                                    {% for error in form.target_role.errors %}
+                                        <small>{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a href="{{ url_for('admin.index') }}" class="btn btn-secondary me-md-2">
+                                <i class="fas fa-arrow-left me-1"></i>{{ _('Back to Admin Panel') }}
+                            </a>
+                            {{ form.submit(class="btn btn-primary") }}
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-history me-2"></i>{{ _('Quick Actions') }}
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <a href="{{ url_for('admin.notification_history') }}" class="btn btn-outline-info w-100">
+                                <i class="fas fa-list me-1"></i>{{ _('View Notification History') }}
+                            </a>
+                        </div>
+                        <div class="col-md-6">
+                            <a href="{{ url_for('admin.list_users') }}" class="btn btn-outline-secondary w-100">
+                                <i class="fas fa-users me-1"></i>{{ _('Manage Users') }}
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const targetTypeSelect = document.getElementById('target_type');
+    const specificUsersSection = document.getElementById('specific-users-section');
+    const roleSection = document.getElementById('role-section');
+    
+    function toggleSections() {
+        const selectedValue = targetTypeSelect.value;
+        
+        // Hide all sections first
+        specificUsersSection.style.display = 'none';
+        roleSection.style.display = 'none';
+        
+        // Show relevant section based on selection
+        if (selectedValue === 'specific') {
+            specificUsersSection.style.display = 'block';
+        } else if (selectedValue === 'role') {
+            roleSection.style.display = 'block';
+        }
+    }
+    
+    // Initial call
+    toggleSections();
+    
+    // Add event listener
+    targetTypeSelect.addEventListener('change', toggleSections);
+});
+</script>
+{% endblock %}
+

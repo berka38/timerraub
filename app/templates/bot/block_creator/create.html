@@ -1,0 +1,1131 @@
+{% extends "base.html" %}
+
+{% block title %}{{ _('Block Creator') }}{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <!-- Block Palette -->
+        <div class="col-md-3">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">{{ _('Block Palette') }}</h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="accordion" id="blockPalette">
+                        <!-- Variables -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#variables">
+                                    <i class="fas fa-database text-purple me-2"></i>{{ _('Variables') }}
+                                </button>
+                            </h2>
+                            <div id="variables" class="accordion-collapse collapse" data-bs-parent="#blockPalette">
+                                <div class="accordion-body p-2">
+                                    <div class="block-item" draggable="true" data-block-type="variables_set">
+                                        <i class="fas fa-plus-circle text-purple"></i> {{ _('Set Variable') }}
+                                    </div>
+                                    <div class="block-item" draggable="true" data-block-type="variables_get">
+                                        <i class="fas fa-database text-purple"></i> {{ _('Get Variable') }}
+                                    </div>
+                                    <div class="block-item" draggable="true" data-block-type="variables_delete">
+                                        <i class="fas fa-trash text-purple"></i> {{ _('Delete Variable') }}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Text -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#text">
+                                    <i class="fas fa-font text-orange me-2"></i>{{ _('Text') }}
+                                </button>
+                            </h2>
+                            <div id="text" class="accordion-collapse collapse" data-bs-parent="#blockPalette">
+                                <div class="accordion-body p-2">
+                                    <div class="block-item" draggable="true" data-block-type="text_literal">
+                                        <i class="fas fa-quote-left text-orange"></i> {{ _('Text Literal') }}
+                                    </div>
+                                    <div class="block-item" draggable="true" data-block-type="text_concat">
+                                        <i class="fas fa-link text-orange"></i> {{ _('Concatenate') }}
+                                    </div>
+                                    <div class="block-item" draggable="true" data-block-type="text_substring">
+                                        <i class="fas fa-cut text-orange"></i> {{ _('Substring') }}
+                                    </div>
+                                    <div class="block-item" draggable="true" data-block-type="text_length">
+                                        <i class="fas fa-ruler text-orange"></i> {{ _('Length') }}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Math -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#math">
+                                    <i class="fas fa-calculator text-green me-2"></i>{{ _('Math') }}
+                                </button>
+                            </h2>
+                            <div id="math" class="accordion-collapse collapse" data-bs-parent="#blockPalette">
+                                <div class="accordion-body p-2">
+                                    <div class="block-item" draggable="true" data-block-type="number_literal">
+                                        <i class="fas fa-hashtag text-green"></i> {{ _('Number') }}
+                                    </div>
+                                    <div class="block-item" draggable="true" data-block-type="math_add">
+                                        <i class="fas fa-plus text-green"></i> {{ _('Add') }}
+                                    </div>
+                                    <div class="block-item" draggable="true" data-block-type="math_sub">
+                                        <i class="fas fa-minus text-green"></i> {{ _('Subtract') }}
+                                    </div>
+                                    <div class="block-item" draggable="true" data-block-type="math_mul">
+                                        <i class="fas fa-times text-green"></i> {{ _('Multiply') }}
+                                    </div>
+                                    <div class="block-item" draggable="true" data-block-type="math_div">
+                                        <i class="fas fa-divide text-green"></i> {{ _('Divide') }}
+                                    </div>
+                                    <div class="block-item" draggable="true" data-block-type="math_random_int">
+                                        <i class="fas fa-dice text-green"></i> {{ _('Random Integer') }}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Actions -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#actions">
+                                    <i class="fas fa-play text-blue me-2"></i>{{ _('Actions') }}
+                                </button>
+                            </h2>
+                            <div id="actions" class="accordion-collapse collapse" data-bs-parent="#blockPalette">
+                                <div class="accordion-body p-2">
+                                    <div class="block-item" draggable="true" data-block-type="send_message">
+                                        <i class="fas fa-paper-plane text-blue"></i> {{ _('Send Message') }}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Logic -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#logic">
+                                    <i class="fas fa-code-branch text-red me-2"></i>{{ _('Logic') }}
+                                </button>
+                            </h2>
+                            <div id="logic" class="accordion-collapse collapse" data-bs-parent="#blockPalette">
+                                <div class="accordion-body p-2">
+                                    <div class="block-item" draggable="true" data-block-type="if_condition">
+                                        <i class="fas fa-question text-red"></i> {{ _('If Condition') }}
+                                    </div>
+                                    <div class="block-item" draggable="true" data-block-type="loop">
+                                        <i class="fas fa-redo text-red"></i> {{ _('Loop') }}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Templates -->
+            <div class="card mt-3">
+                <div class="card-header">
+                    <h6 class="mb-0">{{ _('Templates') }}</h6>
+                </div>
+                <div class="card-body p-2">
+                    <button class="btn btn-sm btn-outline-primary w-100 mb-2" onclick="loadTemplate('hello_x3')">
+                        {{ _('Hello x3') }}
+                    </button>
+                    <button class="btn btn-sm btn-outline-primary w-100 mb-2" onclick="loadTemplate('conditional_greet')">
+                        {{ _('Conditional Greet') }}
+                    </button>
+                    <button class="btn btn-sm btn-outline-primary w-100 mb-2" onclick="loadTemplate('math_result')">
+                        {{ _('Math Result') }}
+                    </button>
+                    <button class="btn btn-sm btn-outline-primary w-100 mb-2" onclick="loadTemplate('variable_demo')">
+                        {{ _('Variable Demo') }}
+                    </button>
+                    <button class="btn btn-sm btn-outline-primary w-100 mb-2" onclick="loadTemplate('calculator')">
+                        {{ _('Simple Calculator') }}
+                    </button>
+                </div>
+            </div>
+
+            <!-- Usage Guide -->
+            <div class="card mt-3">
+                <div class="card-header">
+                    <h6 class="mb-0">{{ _('How to Use') }}</h6>
+                </div>
+                <div class="card-body p-2">
+                    <small class="text-muted">
+                        <strong>{{ _('Step 1:') }}</strong> {{ _('Drag blocks from the palette to the workspace') }}<br>
+                        <strong>{{ _('Step 2:') }}</strong> {{ _('Connect blocks by dragging from output port (bottom) to input port (top)') }}<br>
+                        <strong>{{ _('Step 3:') }}</strong> {{ _('Edit block inputs by clicking on the text fields') }}<br>
+                        <strong>{{ _('Step 4:') }}</strong> {{ _('Use variables: Set a variable, then reference it in other blocks as {variable_name}') }}<br>
+                        <strong>{{ _('Step 5:') }}</strong> {{ _('Test your workflow and save it') }}<br><br>
+                        <strong>{{ _('Variable System:') }}</strong><br>
+                        • {{ _('Set Variable: Creates a variable') }}<br>
+                        • {{ _('Get Variable: Retrieves a variable value') }}<br>
+                        • {{ _('Use {variable_name} in text or math blocks') }}<br>
+                        • {{ _('Example: Set x=5, then use {x} in math blocks') }}
+                    </small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Workspace -->
+        <div class="col-md-9">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">{{ _('Workspace') }}</h5>
+                    <div>
+                        <button class="btn btn-success btn-sm" onclick="saveWorkflow()">
+                            <i class="fas fa-save"></i> {{ _('Save') }}
+                        </button>
+                        <button class="btn btn-warning btn-sm" onclick="clearWorkspace()">
+                            <i class="fas fa-trash"></i> {{ _('Clear') }}
+                        </button>
+                        <button class="btn btn-info btn-sm" onclick="testWorkflow()">
+                            <i class="fas fa-play"></i> {{ _('Test') }}
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body p-0">
+                    <div id="workspace" class="workspace">
+                        <div class="workspace-grid"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Save Modal -->
+<div class="modal fade" id="saveModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{ _('Save Workflow') }}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3">
+                    <label for="workflowName" class="form-label">{{ _('Workflow Name') }}</label>
+                    <input type="text" class="form-control" id="workflowName" placeholder="{{ _('Enter workflow name') }}">
+                </div>
+                <div class="mb-3">
+                    <label for="workflowDescription" class="form-label">{{ _('Description') }}</label>
+                    <textarea class="form-control" id="workflowDescription" rows="3" placeholder="{{ _('Enter description') }}"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{{ _('Cancel') }}</button>
+                <button type="button" class="btn btn-primary" onclick="confirmSave()">{{ _('Save') }}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.workspace {
+    height: 600px;
+    background: #f8f9fa;
+    position: relative;
+    overflow: auto;
+}
+
+.workspace-grid {
+    width: 2000px;
+    height: 2000px;
+    background-image: 
+        linear-gradient(rgba(0,0,0,0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,0,0,0.1) 1px, transparent 1px);
+    background-size: 20px 20px;
+    position: relative;
+}
+
+.block-item {
+    padding: 8px 12px;
+    margin: 2px 0;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    cursor: grab;
+    transition: all 0.2s;
+    font-size: 14px;
+}
+
+.block-item:hover {
+    background: #f8f9fa;
+    border-color: #007bff;
+}
+
+.block-item:active {
+    cursor: grabbing;
+}
+
+.workspace-block {
+    position: absolute;
+    min-width: 200px;
+    background: white;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    padding: 12px;
+    cursor: move;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    z-index: 10;
+}
+
+.workspace-block.variables { border-color: #6f42c1; }
+.workspace-block.text { border-color: #fd7e14; }
+.workspace-block.math { border-color: #28a745; }
+.workspace-block.actions { border-color: #007bff; }
+.workspace-block.logic { border-color: #dc3545; }
+
+.block-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.block-remove {
+    background: none;
+    border: none;
+    color: #dc3545;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.block-inputs {
+    margin-top: 8px;
+}
+
+.block-input {
+    margin-bottom: 6px;
+}
+
+.block-input label {
+    display: block;
+    font-size: 12px;
+    color: #666;
+    margin-bottom: 2px;
+}
+
+.block-input input, .block-input textarea, .block-input select {
+    width: 100%;
+    padding: 4px 6px;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    font-size: 12px;
+}
+
+.block-ports {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.port {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 2px solid #007bff;
+    background: white;
+    pointer-events: all;
+    cursor: crosshair;
+    z-index: 20;
+}
+
+.port.input {
+    top: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.port.output {
+    bottom: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* Fix for port positioning - ensure ports are positioned relative to the block */
+.workspace-block {
+    position: relative;
+}
+
+.workspace-block .port {
+    position: absolute;
+}
+
+.port:hover {
+    background: #007bff;
+    border-color: #0056b3;
+}
+
+.connection-line {
+    position: absolute;
+    background: #007bff;
+    height: 2px;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.connection-line::after {
+    content: '';
+    position: absolute;
+    right: -6px;
+    top: -4px;
+    width: 0;
+    height: 0;
+    border-left: 6px solid #007bff;
+    border-top: 4px solid transparent;
+    border-bottom: 4px solid transparent;
+}
+</style>
+
+<script>
+let workspace = {
+    blocks: [],
+    connections: [],
+    nextId: 1,
+    variables: {} // Store variables for the current session
+};
+
+const BLOCK_DEFAULTS = {
+    variables_set: { name: 'x', value: '1' },
+    variables_get: { name: 'x' },
+    variables_delete: { name: 'x' },
+    text_literal: { text: 'Hello World' },
+    text_concat: { text1: 'Hello', text2: 'World' },
+    text_substring: { text: 'Hello World', start: '0', end: '5' },
+    text_length: { text: 'Hello World' },
+    number_literal: { value: '42' },
+    math_add: { a: '2', b: '3' },
+    math_sub: { a: '5', b: '2' },
+    math_mul: { a: '3', b: '4' },
+    math_div: { a: '10', b: '2' },
+    math_random_int: { min: '1', max: '100' },
+    send_message: { text: 'Hello World', target: 'current', parse_mode: 'none' },
+    if_condition: { condition: 'true', operator: '==' },
+    loop: { count: '3', type: 'for' }
+};
+
+const TEMPLATES = {
+    hello_x3: {
+        name: 'Hello x3',
+        description: 'Sends "Hello!" message 3 times using a loop',
+        blocks: [
+            { id: 1, type: 'loop', x: 100, y: 100, data: { count: '3', type: 'for' } },
+            { id: 2, type: 'send_message', x: 100, y: 200, data: { text: 'Hello! This is message #{i}', target: 'current', parse_mode: 'none' } }
+        ],
+        connections: [{ from: 1, to: 2 }]
+    },
+    conditional_greet: {
+        name: 'Conditional Greet',
+        description: 'Checks name length and sends a personalized greeting',
+        blocks: [
+            { id: 1, type: 'variables_set', x: 100, y: 100, data: { name: 'user_name', value: 'John' } },
+            { id: 2, type: 'text_length', x: 100, y: 200, data: { text: '{user_name}' } },
+            { id: 3, type: 'if_condition', x: 100, y: 300, data: { condition: 'length_result', operator: '>', value: '3' } },
+            { id: 4, type: 'text_concat', x: 100, y: 400, data: { text1: 'Hello ', text2: '{user_name}! Nice to meet you!' } },
+            { id: 5, type: 'send_message', x: 100, y: 500, data: { text: 'Hello {user_name}! Nice to meet you!', target: 'current', parse_mode: 'none' } }
+        ],
+        connections: [{ from: 1, to: 2 }, { from: 2, to: 3 }, { from: 3, to: 4 }, { from: 4, to: 5 }]
+    },
+    math_result: {
+        name: 'Math Result',
+        description: 'Sets a variable, performs math, and shows the result',
+        blocks: [
+            { id: 1, type: 'variables_set', x: 100, y: 100, data: { name: 'x', value: '5' } },
+            { id: 2, type: 'math_add', x: 100, y: 200, data: { a: '{x}', b: '3' } },
+            { id: 3, type: 'text_concat', x: 100, y: 300, data: { text1: 'Result: ', text2: '{add_result}' } },
+            { id: 4, type: 'send_message', x: 100, y: 400, data: { text: 'Result: 8', target: 'current', parse_mode: 'none' } }
+        ],
+        connections: [{ from: 1, to: 2 }, { from: 2, to: 3 }, { from: 3, to: 4 }]
+    },
+    variable_demo: {
+        name: 'Variable Demo',
+        description: 'Demonstrates variable usage with multiple variables',
+        blocks: [
+            { id: 1, type: 'variables_set', x: 100, y: 100, data: { name: 'name', value: 'Alice' } },
+            { id: 2, type: 'variables_set', x: 100, y: 200, data: { name: 'age', value: '25' } },
+            { id: 3, type: 'variables_set', x: 100, y: 300, data: { name: 'city', value: 'New York' } },
+            { id: 4, type: 'text_concat', x: 100, y: 400, data: { text1: 'Hello {name}, you are {age} years old and live in {city}!', text2: '' } },
+            { id: 5, type: 'send_message', x: 100, y: 500, data: { text: 'Hello Alice, you are 25 years old and live in New York!', target: 'current', parse_mode: 'none' } }
+        ],
+        connections: [{ from: 1, to: 4 }, { from: 2, to: 4 }, { from: 3, to: 4 }, { from: 4, to: 5 }]
+    },
+    calculator: {
+        name: 'Simple Calculator',
+        description: 'Performs basic math operations with variables',
+        blocks: [
+            { id: 1, type: 'variables_set', x: 100, y: 100, data: { name: 'num1', value: '10' } },
+            { id: 2, type: 'variables_set', x: 100, y: 200, data: { name: 'num2', value: '5' } },
+            { id: 3, type: 'math_add', x: 100, y: 300, data: { a: '{num1}', b: '{num2}' } },
+            { id: 4, type: 'math_mul', x: 100, y: 400, data: { a: '{num1}', b: '{num2}' } },
+            { id: 5, type: 'text_concat', x: 100, y: 500, data: { text1: 'Sum: {add_result}, Product: {mul_result}', text2: '' } },
+            { id: 6, type: 'send_message', x: 100, y: 600, data: { text: 'Sum: 15, Product: 50', target: 'current', parse_mode: 'none' } }
+        ],
+        connections: [{ from: 1, to: 3 }, { from: 2, to: 3 }, { from: 1, to: 4 }, { from: 2, to: 4 }, { from: 3, to: 5 }, { from: 4, to: 5 }, { from: 5, to: 6 }]
+    }
+};
+
+// Initialize drag and drop
+document.addEventListener('DOMContentLoaded', function() {
+    initializeDragAndDrop();
+    renderWorkspace();
+});
+
+function initializeDragAndDrop() {
+    // Make palette blocks draggable
+    document.querySelectorAll('.block-item').forEach(item => {
+        item.addEventListener('dragstart', handleDragStart);
+    });
+
+    // Make workspace droppable
+    const workspaceEl = document.getElementById('workspace');
+    workspaceEl.addEventListener('dragover', handleDragOver);
+    workspaceEl.addEventListener('drop', handleDrop);
+}
+
+function handleDragStart(e) {
+    e.dataTransfer.setData('text/plain', e.target.dataset.blockType);
+    e.dataTransfer.effectAllowed = 'copy';
+}
+
+function handleDragOver(e) {
+    e.preventDefault();
+    e.dataTransfer.dropEffect = 'copy';
+}
+
+function handleDrop(e) {
+    e.preventDefault();
+    const blockType = e.dataTransfer.getData('text/plain');
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    
+    addBlock(blockType, x, y);
+}
+
+function addBlock(type, x, y) {
+    const block = {
+        id: workspace.nextId++,
+        type: type,
+        x: x,
+        y: y,
+        data: { ...BLOCK_DEFAULTS[type] }
+    };
+    
+    workspace.blocks.push(block);
+    renderWorkspace();
+}
+
+function renderWorkspace() {
+    const workspaceEl = document.querySelector('.workspace-grid');
+    workspaceEl.innerHTML = '';
+    
+    // Render blocks
+    workspace.blocks.forEach(block => {
+        const blockEl = createBlockElement(block);
+        workspaceEl.appendChild(blockEl);
+    });
+    
+    // Render connections after blocks are positioned
+    setTimeout(() => {
+        workspace.connections.forEach(conn => {
+            const line = createConnectionLine(conn);
+            if (line) workspaceEl.appendChild(line);
+        });
+    }, 10);
+}
+
+function createBlockElement(block) {
+    const blockEl = document.createElement('div');
+    blockEl.className = `workspace-block ${getBlockCategory(block.type)}`;
+    blockEl.style.left = block.x + 'px';
+    blockEl.style.top = block.y + 'px';
+    blockEl.dataset.blockId = block.id;
+    
+    blockEl.innerHTML = `
+        <div class="block-header">
+            <span>${getBlockTitle(block.type)}</span>
+            <button class="block-remove" onclick="removeBlock(${block.id})">×</button>
+        </div>
+        <div class="block-inputs">
+            ${renderBlockInputs(block)}
+        </div>
+        <div class="block-ports">
+            <div class="port input" data-port="input-${block.id}"></div>
+            <div class="port output" data-port="output-${block.id}"></div>
+        </div>
+    `;
+    
+    // Make block draggable
+    makeDraggable(blockEl, block);
+    
+    // Add connection functionality
+    addConnectionHandlers(blockEl, block);
+    
+    return blockEl;
+}
+
+function getBlockCategory(type) {
+    if (type.startsWith('variables_')) return 'variables';
+    if (type.startsWith('text_')) return 'text';
+    if (type.startsWith('math_') || type === 'number_literal') return 'math';
+    if (type.startsWith('send_')) return 'actions';
+    if (type === 'if_condition' || type === 'loop') return 'logic';
+    return 'default';
+}
+
+function getBlockTitle(type) {
+    const titles = {
+        variables_set: 'Set Variable',
+        variables_get: 'Get Variable',
+        variables_delete: 'Delete Variable',
+        text_literal: 'Text Literal',
+        text_concat: 'Concatenate',
+        text_substring: 'Substring',
+        text_length: 'Length',
+        number_literal: 'Number',
+        math_add: 'Add',
+        math_sub: 'Subtract',
+        math_mul: 'Multiply',
+        math_div: 'Divide',
+        math_random_int: 'Random Integer',
+        send_message: 'Send Message',
+        if_condition: 'If Condition',
+        loop: 'Loop'
+    };
+    return titles[type] || type;
+}
+
+function renderBlockInputs(block) {
+    const inputs = getBlockInputs(block.type);
+    return inputs.map(input => `
+        <div class="block-input">
+            <label>${input.label}</label>
+            <input type="${input.type}" 
+                   value="${block.data[input.key] || ''}" 
+                   placeholder="${input.placeholder}"
+                   data-block-id="${block.id}"
+                   data-input-key="${input.key}"
+                   oninput="updateBlockData(${block.id}, '${input.key}', this.value)"
+                   onblur="updateBlockData(${block.id}, '${input.key}', this.value)">
+        </div>
+    `).join('');
+}
+
+function getBlockInputs(type) {
+    const inputSchemas = {
+        variables_set: [
+            { key: 'name', label: 'Variable Name', type: 'text', placeholder: 'Enter variable name' },
+            { key: 'value', label: 'Value', type: 'text', placeholder: 'Enter value' }
+        ],
+        variables_get: [
+            { key: 'name', label: 'Variable Name', type: 'text', placeholder: 'Enter variable name' }
+        ],
+        variables_delete: [
+            { key: 'name', label: 'Variable Name', type: 'text', placeholder: 'Enter variable name' }
+        ],
+        text_literal: [
+            { key: 'text', label: 'Text', type: 'text', placeholder: 'Enter text (use {variable_name})' }
+        ],
+        text_concat: [
+            { key: 'text1', label: 'Text 1', type: 'text', placeholder: 'First text (use {variable_name})' },
+            { key: 'text2', label: 'Text 2', type: 'text', placeholder: 'Second text (use {variable_name})' }
+        ],
+        text_substring: [
+            { key: 'text', label: 'Text', type: 'text', placeholder: 'Enter text' },
+            { key: 'start', label: 'Start', type: 'number', placeholder: 'Start position' },
+            { key: 'end', label: 'End', type: 'number', placeholder: 'End position' }
+        ],
+        text_length: [
+            { key: 'text', label: 'Text', type: 'text', placeholder: 'Enter text' }
+        ],
+        number_literal: [
+            { key: 'value', label: 'Number', type: 'number', placeholder: 'Enter number' }
+        ],
+        math_add: [
+            { key: 'a', label: 'A', type: 'text', placeholder: 'First number or {variable_name}' },
+            { key: 'b', label: 'B', type: 'text', placeholder: 'Second number or {variable_name}' }
+        ],
+        math_sub: [
+            { key: 'a', label: 'A', type: 'text', placeholder: 'First number or {variable_name}' },
+            { key: 'b', label: 'B', type: 'text', placeholder: 'Second number or {variable_name}' }
+        ],
+        math_mul: [
+            { key: 'a', label: 'A', type: 'text', placeholder: 'First number or {variable_name}' },
+            { key: 'b', label: 'B', type: 'text', placeholder: 'Second number or {variable_name}' }
+        ],
+        math_div: [
+            { key: 'a', label: 'A', type: 'text', placeholder: 'First number or {variable_name}' },
+            { key: 'b', label: 'B', type: 'text', placeholder: 'Second number or {variable_name}' }
+        ],
+        math_random_int: [
+            { key: 'min', label: 'Min', type: 'number', placeholder: 'Minimum value' },
+            { key: 'max', label: 'Max', type: 'number', placeholder: 'Maximum value' }
+        ],
+        send_message: [
+            { key: 'text', label: 'Message', type: 'text', placeholder: 'Enter message (use {variable_name})' },
+            { key: 'target', label: 'Target', type: 'text', placeholder: 'Select target' },
+            { key: 'parse_mode', label: 'Parse Mode', type: 'text', placeholder: 'Select mode' }
+        ],
+        if_condition: [
+            { key: 'condition', label: 'Condition', type: 'text', placeholder: 'Enter condition' },
+            { key: 'operator', label: 'Operator', type: 'text', placeholder: 'Select operator' }
+        ],
+        loop: [
+            { key: 'count', label: 'Count', type: 'number', placeholder: 'Number of iterations' },
+            { key: 'type', label: 'Type', type: 'text', placeholder: 'Loop type' }
+        ]
+    };
+    
+    return inputSchemas[type] || [];
+}
+
+function makeDraggable(element, block) {
+    let isDragging = false;
+    let startX, startY, startLeft, startTop;
+    
+    element.addEventListener('mousedown', function(e) {
+        // Don't start dragging if clicking on inputs, remove button, or ports
+        if (e.target.classList.contains('block-remove') || 
+            e.target.classList.contains('port') || 
+            e.target.tagName === 'INPUT' ||
+            e.target.tagName === 'TEXTAREA' ||
+            e.target.tagName === 'SELECT') {
+            return;
+        }
+        
+        isDragging = true;
+        startX = e.clientX;
+        startY = e.clientY;
+        startLeft = parseInt(element.style.left);
+        startTop = parseInt(element.style.top);
+        
+        element.style.zIndex = '1000';
+        e.preventDefault();
+    });
+    
+    document.addEventListener('mousemove', function(e) {
+        if (!isDragging) return;
+        
+        const deltaX = e.clientX - startX;
+        const deltaY = e.clientY - startY;
+        
+        element.style.left = (startLeft + deltaX) + 'px';
+        element.style.top = (startTop + deltaY) + 'px';
+        
+        // Update block position
+        block.x = startLeft + deltaX;
+        block.y = startTop + deltaY;
+    });
+    
+    document.addEventListener('mouseup', function() {
+        if (isDragging) {
+            isDragging = false;
+            element.style.zIndex = '10';
+            // Only re-render connections, not the entire workspace
+            renderConnections();
+        }
+    });
+}
+
+function addConnectionHandlers(element, block) {
+    const outputPort = element.querySelector('.port.output');
+    
+    outputPort.addEventListener('mousedown', function(e) {
+        e.stopPropagation();
+        startConnection(block.id, e);
+    });
+}
+
+function startConnection(fromBlockId, e) {
+    const line = document.createElement('div');
+    line.className = 'connection-line';
+    line.style.position = 'absolute';
+    line.style.zIndex = '1000';
+    document.querySelector('.workspace-grid').appendChild(line);
+    
+    function updateLine(e) {
+        const rect = document.querySelector('.workspace-grid').getBoundingClientRect();
+        const fromEl = document.querySelector(`[data-block-id="${fromBlockId}"]`);
+        
+        if (!fromEl) return;
+        
+        const fromPort = fromEl.querySelector('.port.output');
+        if (!fromPort) return;
+        
+        const fromPortRect = fromPort.getBoundingClientRect();
+        const startX = fromPortRect.left - rect.left + fromPortRect.width / 2;
+        const startY = fromPortRect.top - rect.top + fromPortRect.height / 2;
+        const endX = e.clientX - rect.left;
+        const endY = e.clientY - rect.top;
+        
+        const length = Math.sqrt(Math.pow(endX - startX, 2) + Math.pow(endY - startY, 2));
+        const angle = Math.atan2(endY - startY, endX - startX) * 180 / Math.PI;
+        
+        line.style.width = length + 'px';
+        line.style.left = startX + 'px';
+        line.style.top = startY + 'px';
+        line.style.transform = `rotate(${angle}deg)`;
+        line.style.transformOrigin = '0 0';
+    }
+    
+    function endConnection(e) {
+        const targetEl = e.target.closest('.port.input');
+        if (targetEl) {
+            const toBlockId = parseInt(targetEl.dataset.port.split('-')[1]);
+            if (toBlockId !== fromBlockId) {
+                addConnection(fromBlockId, toBlockId);
+            }
+        }
+        
+        line.remove();
+        document.removeEventListener('mousemove', updateLine);
+        document.removeEventListener('mouseup', endConnection);
+    }
+    
+    document.addEventListener('mousemove', updateLine);
+    document.addEventListener('mouseup', endConnection);
+}
+
+function addConnection(fromBlockId, toBlockId) {
+    // Check if connection already exists
+    const exists = workspace.connections.some(conn => 
+        conn.from === fromBlockId && conn.to === toBlockId
+    );
+    
+    if (!exists) {
+        workspace.connections.push({ from: fromBlockId, to: toBlockId });
+        renderWorkspace();
+    }
+}
+
+function createConnectionLine(connection) {
+    const fromBlock = workspace.blocks.find(b => b.id === connection.from);
+    const toBlock = workspace.blocks.find(b => b.id === connection.to);
+    
+    if (!fromBlock || !toBlock) return null;
+    
+    const fromEl = document.querySelector(`[data-block-id="${fromBlock.id}"]`);
+    const toEl = document.querySelector(`[data-block-id="${toBlock.id}"]`);
+    
+    if (!fromEl || !toEl) return null;
+    
+    // Get the actual port elements
+    const fromPort = fromEl.querySelector('.port.output');
+    const toPort = toEl.querySelector('.port.input');
+    
+    if (!fromPort || !toPort) return null;
+    
+    // Calculate positions relative to the workspace grid
+    const workspaceRect = document.querySelector('.workspace-grid').getBoundingClientRect();
+    const fromPortRect = fromPort.getBoundingClientRect();
+    const toPortRect = toPort.getBoundingClientRect();
+    
+    const startX = fromPortRect.left - workspaceRect.left + fromPortRect.width / 2;
+    const startY = fromPortRect.top - workspaceRect.top + fromPortRect.height / 2;
+    const endX = toPortRect.left - workspaceRect.left + toPortRect.width / 2;
+    const endY = toPortRect.top - workspaceRect.top + toPortRect.height / 2;
+    
+    const length = Math.sqrt(Math.pow(endX - startX, 2) + Math.pow(endY - startY, 2));
+    const angle = Math.atan2(endY - startY, endX - startX) * 180 / Math.PI;
+    
+    const line = document.createElement('div');
+    line.className = 'connection-line';
+    line.style.width = length + 'px';
+    line.style.left = startX + 'px';
+    line.style.top = startY + 'px';
+    line.style.transform = `rotate(${angle}deg)`;
+    line.style.transformOrigin = '0 0';
+    
+    return line;
+}
+
+function updateBlockData(blockId, key, value) {
+    const block = workspace.blocks.find(b => b.id === blockId);
+    if (block) {
+        block.data[key] = value;
+        
+        // Update variables if this is a variables_set block
+        if (block.type === 'variables_set' && key === 'name') {
+            // Update the variable name
+            const oldName = Object.keys(workspace.variables).find(k => workspace.variables[k] === blockId);
+            if (oldName) {
+                delete workspace.variables[oldName];
+            }
+            workspace.variables[value] = blockId;
+        } else if (block.type === 'variables_set' && key === 'value') {
+            // Update the variable value
+            const varName = block.data.name;
+            if (varName) {
+                workspace.variables[varName] = blockId;
+            }
+        }
+        
+        // Don't re-render the entire workspace, just update the specific input
+        const inputEl = document.querySelector(`[data-block-id="${blockId}"][data-input-key="${key}"]`);
+        if (inputEl && inputEl.value !== value) {
+            inputEl.value = value;
+        }
+    }
+}
+
+function removeBlock(blockId) {
+    const block = workspace.blocks.find(b => b.id === blockId);
+    if (block && block.type === 'variables_set') {
+        // Remove from variables
+        const varName = block.data.name;
+        if (varName && workspace.variables[varName] === blockId) {
+            delete workspace.variables[varName];
+        }
+    }
+    
+    workspace.blocks = workspace.blocks.filter(b => b.id !== blockId);
+    workspace.connections = workspace.connections.filter(c => 
+        c.from !== blockId && c.to !== blockId
+    );
+    renderWorkspace();
+}
+
+function loadTemplate(templateName) {
+    const template = TEMPLATES[templateName];
+    if (template) {
+        // Clear current workspace
+        workspace = {
+            blocks: [...template.blocks],
+            connections: [...template.connections],
+            nextId: Math.max(...template.blocks.map(b => b.id)) + 1,
+            variables: {}
+        };
+        
+        // Initialize variables from the template
+        template.blocks.forEach(block => {
+            if (block.type === 'variables_set') {
+                workspace.variables[block.data.name] = block.id;
+            }
+        });
+        
+        renderWorkspace();
+        
+        // Show template info
+        const templateInfo = `${template.name}\n\n${template.description}\n\nThis template has been loaded with ${template.blocks.length} blocks and ${template.connections.length} connections.`;
+        alert(templateInfo);
+    } else {
+        alert('Template not found!');
+    }
+}
+
+function clearWorkspace() {
+    if (confirm('{{ _("Are you sure you want to clear the workspace?") }}')) {
+        workspace = { blocks: [], connections: [], nextId: 1, variables: {} };
+        renderWorkspace();
+    }
+}
+
+function saveWorkflow() {
+    if (workspace.blocks.length === 0) {
+        alert('{{ _("No blocks to save!") }}');
+        return;
+    }
+    
+    const modal = new bootstrap.Modal(document.getElementById('saveModal'));
+    modal.show();
+}
+
+function confirmSave() {
+    const name = document.getElementById('workflowName').value.trim();
+    const description = document.getElementById('workflowDescription').value.trim();
+    
+    if (!name) {
+        alert('{{ _("Please enter a workflow name!") }}');
+        return;
+    }
+    
+    const workflowData = {
+        name: name,
+        description: description,
+        workflow_data: {
+            blocks: workspace.blocks,
+            connections: workspace.connections
+        }
+    };
+    
+    fetch('/bot/block-creator/save', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+        },
+        body: JSON.stringify(workflowData)
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            alert('{{ _("Workflow saved successfully!") }}');
+            bootstrap.Modal.getInstance(document.getElementById('saveModal')).hide();
+        } else {
+            alert('{{ _("Error saving workflow:") }} ' + data.error);
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('{{ _("Error saving workflow!") }}');
+    });
+}
+
+function testWorkflow() {
+    if (workspace.blocks.length === 0) {
+        alert('{{ _("No blocks to test!") }}');
+        return;
+    }
+    
+    // Validate connections
+    const orphanBlocks = workspace.blocks.filter(block => {
+        const hasInput = workspace.connections.some(conn => conn.to === block.id);
+        const hasOutput = workspace.connections.some(conn => conn.from === block.id);
+        return !hasInput && !hasOutput;
+    });
+    
+    if (orphanBlocks.length > 0) {
+        alert('{{ _("Warning: Some blocks are not connected!") }}');
+    }
+    
+    // Generate and show Python code
+    const pythonCode = generatePythonCode();
+    console.log('Generated Python Code:', pythonCode);
+    alert('{{ _("Python code generated! Check console for details.") }}');
+}
+
+function generatePythonCode() {
+    // Build execution order based on connections
+    const executionOrder = buildExecutionOrder();
+    
+    let code = 'import asyncio\nimport random\n\n';
+    code += 'async def handle_command(event):\n';
+    code += '    # Variables storage\n';
+    code += '    variables = {}\n\n';
+    
+    executionOrder.forEach(blockId => {
+        const block = workspace.blocks.find(b => b.id === blockId);
+        if (block) {
+            code += generateBlockCode(block);
+        }
+    });
+    
+    return code;
+}
+
+function buildExecutionOrder() {
+    const visited = new Set();
+    const order = [];
+    
+    function visit(blockId) {
+        if (visited.has(blockId)) return;
+        visited.add(blockId);
+        
+        // Visit dependencies first
+        const dependencies = workspace.connections
+            .filter(conn => conn.to === blockId)
+            .map(conn => conn.from);
+        
+        dependencies.forEach(depId => visit(depId));
+        order.push(blockId);
+    }
+    
+    // Find root blocks (no incoming connections)
+    const rootBlocks = workspace.blocks.filter(block => 
+        !workspace.connections.some(conn => conn.to === block.id)
+    );
+    
+    rootBlocks.forEach(block => visit(block.id));
+    
+    return order;
+}
+
+function generateBlockCode(block) {
+    const codeGenerators = {
+        variables_set: () => `    variables['${block.data.name}'] = ${block.data.value}\n`,
+        variables_get: () => `    ${block.data.name}_value = variables.get('${block.data.name}', None)\n`,
+        variables_delete: () => `    variables.pop('${block.data.name}', None)\n`,
+        text_literal: () => `    text_value = "${block.data.text}"\n`,
+        text_concat: () => `    concat_result = "${block.data.text1}" + "${block.data.text2}"\n`,
+        text_substring: () => `    substring_result = "${block.data.text}"[${block.data.start}:${block.data.end}]\n`,
+        text_length: () => `    length_result = len("${block.data.text}")\n`,
+        number_literal: () => `    number_value = ${block.data.value}\n`,
+        math_add: () => {
+            const a = block.data.a.startsWith('{') && block.data.a.endsWith('}') 
+                ? `variables.get('${block.data.a.slice(1, -1)}', 0)` 
+                : block.data.a;
+            const b = block.data.b.startsWith('{') && block.data.b.endsWith('}') 
+                ? `variables.get('${block.data.b.slice(1, -1)}', 0)` 
+                : block.data.b;
+            return `    add_result = ${a} + ${b}\n`;
+        },
+        math_sub: () => {
+            const a = block.data.a.startsWith('{') && block.data.a.endsWith('}') 
+                ? `variables.get('${block.data.a.slice(1, -1)}', 0)` 
+                : block.data.a;
+            const b = block.data.b.startsWith('{') && block.data.b.endsWith('}') 
+                ? `variables.get('${block.data.b.slice(1, -1)}', 0)` 
+                : block.data.b;
+            return `    sub_result = ${a} - ${b}\n`;
+        },
+        math_mul: () => {
+            const a = block.data.a.startsWith('{') && block.data.a.endsWith('}') 
+                ? `variables.get('${block.data.a.slice(1, -1)}', 0)` 
+                : block.data.a;
+            const b = block.data.b.startsWith('{') && block.data.b.endsWith('}') 
+                ? `variables.get('${block.data.b.slice(1, -1)}', 0)` 
+                : block.data.b;
+            return `    mul_result = ${a} * ${b}\n`;
+        },
+        math_div: () => {
+            const a = block.data.a.startsWith('{') && block.data.a.endsWith('}') 
+                ? `variables.get('${block.data.a.slice(1, -1)}', 0)` 
+                : block.data.a;
+            const b = block.data.b.startsWith('{') && block.data.b.endsWith('}') 
+                ? `variables.get('${block.data.b.slice(1, -1)}', 0)` 
+                : block.data.b;
+            return `    div_result = ${a} / ${b}\n`;
+        },
+        math_random_int: () => `    random_result = random.randint(${block.data.min}, ${block.data.max})\n`,
+        send_message: () => {
+            let message = block.data.text;
+            // Replace variable references in the message
+            const varRegex = /\{([^}]+)\}/g;
+            message = message.replace(varRegex, (match, varName) => {
+                return `" + str(variables.get('${varName}', '')) + "`;
+            });
+            return `    await event.respond("${message}")\n`;
+        },
+        if_condition: () => `    if ${block.data.condition} ${block.data.operator} ${block.data.value || 'True'}:\n        # If block content\n`,
+        loop: () => `    for i in range(${block.data.count}):\n        # Loop content\n`
+    };
+    
+    return codeGenerators[block.type] ? codeGenerators[block.type]() : `    # ${block.type} block\n`;
+}
+
+function renderConnections() {
+    // Remove existing connection lines
+    document.querySelectorAll('.connection-line').forEach(line => line.remove());
+    
+    // Re-render connections
+    workspace.connections.forEach(conn => {
+        const line = createConnectionLine(conn);
+        if (line) {
+            document.querySelector('.workspace-grid').appendChild(line);
+        }
+    });
+}
+</script>
+{% endblock %}
